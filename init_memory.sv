@@ -1,0 +1,31 @@
+module Init_Memory(clk, reset, addr, write_data, wren, done);
+    input logic clk, reset;
+    output logic wren, done;
+    output logic [7:0] addr, write_data;
+
+    logic [7:0] counter;
+
+    always_ff @(posedge clk, posedge reset) begin
+        if (reset) begin
+            counter <= 8'b0;
+            address <= 8'b0;
+            write_data <= 8'b0;
+            wren <= 1'b0;
+            done <= 1'b0;
+        end else begin
+            if (!done) begin
+                address <= counter;
+                data <= counter;
+                wren <= 1'b1;
+                 
+                if (counter = 8'hFF) begin
+                    done <= 1'b1;
+                end else begin
+                    counter <= counter + 1;
+                end
+            end else begin
+                wren <= 1'b0;
+            end
+        end
+    end
+endmodule
