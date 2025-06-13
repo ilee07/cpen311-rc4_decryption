@@ -15,15 +15,31 @@ module Datapath (
     parameter decrypt_mem = 3'b100;
     parameter wait_decrypt = 3'b101;
     parameter done = 3'b110;
-    
-    logic start_shuffle, start_decrypt, done_init, done_shuffle, done_decrypt, s_wren_init, s_wren_shuffle, s_wren_decrypt;
+
+    // start-finish protocol signals
+    logic start_shuffle, start_decrypt, done_init, done_shuffle, done_decrypt;
     logic [2:0] state;
+
+    // init signals
+    logic [7:0] s_address_init;
+    logic [7:0] s_mem_in_init;
+    logic       s_wren_init;
+
+    // shuffle signals
+    logic [7:0] s_address_shuffle;
+    logic [7:0] s_mem_in_shuffle;
+    logic       s_wren_shuffle;
+
+    // decrypt signals
+    logic [7:0] s_address_decrypt;
+    logic [7:0] s_mem_in_decrypt;
+    logic       s_wren_decrypt;
 
     Init_Memory init_memory_inst(
         .clk(clk),
         .reset(reset),
-        .addr(s_address),
-        .write_data(s_mem_in),
+        .addr(s_address_init),
+        .write_data(s_mem_in_init),
         .wren(s_wren_init),
         .done(done_init)
     );
@@ -31,9 +47,9 @@ module Datapath (
     Shuffle shuffle_inst(
         .clk(clk),
         .reset(reset),
-        .addr(s_address),
+        .addr(s_address_shuffle),
         .read_data(s_mem_out),
-        .write_data(s_mem_in),
+        .write_data(s_mem_in_shuffle),
         .wren(s_wren_shuffle),
         .secret_key(secret_key),
         .start(start_shuffle),
@@ -52,19 +68,34 @@ module Datapath (
         .encrypted_addr(encrypted_addr),
         .decrypted_addr(decrypted_addr),
         .decrypted_data(decrypted_data),
-        .s_addr(s_address),
-        .s_write_data(s_mem_in)
+        .s_addr(s_address_decrypt),
+        .s_write_data(s_mem_in_decrypt)
     );
 
-    always_ff @(posedge clk) begin        
-        case (state) 
-            init_mem:       s_wren <= s_wren_init;
-            wait_init_mem:  s_wren <= s_wren_init;
-            shuffle_mem:    s_wren <= s_wren_shuffle;
-            wait_shuffle:   s_wren <= s_wren_shuffle;
-            decrypt_mem:    s_wren <= s_wren_decrypt;
-            wait_decrypt:   s_wren <= s_wren_decrypt;
-            default:        s_wren <= s_wren_init;
+    always_ff @(posedge clk) begin
+        case (state)
+            init_mem, wait_init_mem:    begin
+                s_wren <= s_wren_init;
+                s_address <= s_address_init;
+                s_mem_in <= s_mem_in_init;
+            end
+
+            shuffle_mem, wait_shuffle:  begin
+                s_wren <= s_wren_shuffle;
+                s_address <= s_address_shuffle;
+                s_mem_in <= s_mem_in_shuffle;
+            end
+
+            decrypt_mem, wait_decrypt:  begin
+                s_wren <= s_wren_decrypt;
+                s_address <= s_address_decrypt;
+                s_mem_in <= s_mem_in_decrypt;
+            end
+            default: begin
+                s_wren <= s_wren_init;
+                s_address <= s_address_init;
+                s_mem_in <= s_mem_in_init;
+            end
         endcase
     end
 
