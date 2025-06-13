@@ -1,4 +1,13 @@
-C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv
+C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd
+Model Technology ModelSim - Intel FPGA Edition vcom 10.5b Compiler 2016.10 Oct  5 2016
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity ksa
+-- Compiling architecture rtl of ksa
+
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
 -- Compiling module Init_Memory
 
@@ -14,11 +23,25 @@ Model Technology ModelSim - Intel FPGA Edition vcom 10.5b Compiler 2016.10 Oct  
 -- Compiling entity s_memory
 -- Compiling architecture SYN of s_memory
 
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/shuffle.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/shuffle.sv
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module Shuffle
+
+Top level modules:
+	Shuffle
+
 } {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/SevenSegmentDisplayDecoder.v {1 {vlog -work work -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/SevenSegmentDisplayDecoder.v
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
 -- Compiling module SevenSegmentDisplayDecoder
 
 Top level modules:
 	SevenSegmentDisplayDecoder
+
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/decrypt.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/decrypt.sv
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module Decrypt
+
+Top level modules:
+	Decrypt
 
 } {} {}}

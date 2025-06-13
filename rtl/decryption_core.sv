@@ -3,8 +3,9 @@ module Decryption_Core (clk, reset_n, secret_key_input);
     input logic clk, reset_n;
     input logic [9:0] secret_key_input;
     
-    logic reset, wren;
-    logic [7:0] address, data, qout;
+    logic reset, s_wren, decrypted_wren;
+    logic [4:0] encrypted_addr, encrypted_data, decrypted_addr, decrypted_data;
+    logic [7:0] s_address, data, qout;
     logic [23:0] secret_key;
 
     assign reset = ~reset_n;
@@ -13,19 +14,38 @@ module Decryption_Core (clk, reset_n, secret_key_input);
     Datapath datapath(
         .clk(clk),
         .reset(reset),
+        .encrypted_data(encrypted_data),
         .secret_key(secret_key),
-        .address(address),
-        .mem_in(data),
-        .mem_out(qout),
-        .wren(wren)
+        .s_wren(s_wren),
+        .decrypted_wren(decrypted_wren),
+        .encrypted_addr(encrypted_addr),
+        .decrypted_addr(decrypted_addr),
+        .decrypted_data(decrypted_data),
+        .s_address(s_address),
+        .s_mem_in(data),
+        .s_mem_out(qout)
     );
 
     s_memory s_memory(
-        .address(address),
+        .address(s_address),
         .clock(clk),
         .data(data),
-        .wren(wren),
+        .wren(s_wren),
         .q(qout)
+    );
+
+    encrypted_memory encrypted_memory(
+        .address(encrypted_addr),
+        .clock(clk),
+        .q(encrypted_data)
+    );
+
+    decrypted_memory decrypted_memory(
+        .address(decrypted_addr),
+        .clock(clk),
+        .data(decrypted_data),
+        .wren(decrypted_wren),
+        .q()
     );
 
 
