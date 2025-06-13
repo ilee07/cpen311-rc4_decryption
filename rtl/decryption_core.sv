@@ -1,15 +1,22 @@
-module Decryption_Core (clk, reset_n);
+`default_nettype none
+module Decryption_Core (clk, reset_n, secret_key_input);
     input logic clk, reset_n;
+    input logic [9:0] secret_key_input;
     
-    logic reset;
+    logic reset, wren;
+    logic [7:0] address, data, qout;
+    logic [23:0] secret_key;
 
     assign reset = ~reset_n;
+    assign secret_key = {{14{1'b0}}, secret_key_input};
 
     Datapath datapath(
         .clk(clk),
         .reset(reset),
+        .secret_key(secret_key),
         .address(address),
-        .write_data(data),
+        .mem_in(data),
+        .mem_out(qout),
         .wren(wren)
     );
 
