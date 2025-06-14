@@ -1,21 +1,20 @@
 module Decrypt (
     input logic clk, reset, start, 
-    input logic [4:0] encrypted_data,
-    input logic [7:0] s_read_data,
+    input logic [7:0] encrypted_data, s_read_data,
 
     output logic done, s_wren, decrypted_wren,
-    output logic [4:0] encrypted_addr, decrypted_addr, decrypted_data,
-    output logic [7:0] s_addr, s_write_data
+    output logic [4:0] encrypted_addr, decrypted_addr,
+    output logic [7:0] s_addr, s_write_data, decrypted_data
 );
                              // 6543_210
     parameter idle         = 7'b0000_000;
-    parameter increment_i  = 7'b0001_000;
+    parameter wait_data_i  = 7'b0001_000;
     parameter read_si      = 7'b0010_000;
-    parameter increment_j  = 7'b0011_000;
+    parameter wait_data_j  = 7'b0011_000;
     parameter read_sj      = 7'b0100_000;
-    parameter swap_i       = 7'b0101_010;
-    parameter swap_j       = 7'b0110_010;
-    parameter send_f_addr  = 7'b0111_000;
+    parameter swap_1       = 7'b0101_010;
+    parameter swap_2       = 7'b0110_010;
+    parameter wait_data_f  = 7'b0111_000;
     parameter read_f       = 7'b1000_000;
     parameter xor_write    = 7'b1001_100;
     parameter increment_k  = 7'b1010_000;
@@ -41,59 +40,51 @@ module Decrypt (
         end else begin
             case (state)
                 idle:           if (start) begin 
-                                    state <= increment_i;
+                                    state <= wait_data_i;
                                     i <= i + 1;
+                                    s_addr <= i + 1;
                                 end
 
-                increment_i:    begin
-                                    state <= read_si;
-                                    s_addr <= i;
-                                end
+                wait_data_i:    state <= read_si;
 
                 read_si:        begin
-                                    state <= increment_j;
+                                    state <= wait_data_j;
                                     s_i <= s_read_data;
+                                    j <= j + s_read_data;
+                                    s_addr <= j + s_read_data;
                                 end         
 
-                increment_j:    begin
-                                    state <= read_sj;
-                                    j <= j + s_i;
-                                    s_addr <= j + s_i;
-                                end    
+                wait_data_j:    state <= read_sj;  
 
                 read_sj:        begin
-                                    state <= swap_i;
+                                    state <= swap_1;
                                     s_j <= s_read_data;
-                                end 
-
-                swap_i:         begin
-                                    state <= swap_j;
                                     s_write_data <= s_i;
-                                    s_addr <= j;
-                                    // wren <= 1'b1 in state encoding
                                 end 
 
-                swap_j:         begin
-                                    state <= send_f_addr;
-                                    s_write_data <= s_j;
+                swap_1:         begin
+                                    state <= swap_2;
                                     s_addr <= i;
+                                    s_write_data <= s_j;
+                                end 
+
+                swap_2:         begin
+                                    state <= wait_data_f;
+                                    s_addr <= s_i + s_j;
+                                    encrypted_addr <= k;
                                 end
 
-                send_f_addr:    begin
-                                    state <= read_f;
-                                    s_addr <= s_i + s_j;
-                                end 
+                wait_data_f:    state <= read_f;
 
                 read_f:         begin
                                     state <= xor_write;
                                     f <= s_read_data;
-                                    encrypted_addr <= k;
+                                    decrypted_data <= s_read_data ^ encrypted_data;
+                                    decrypted_addr <= k;
                                 end
 
                 xor_write:      begin
                                     state <= increment_k;
-                                    decrypted_data <= f ^ encrypted_data;
-                                    decrypted_addr <= k;
                                     k <= k + 1;
                                 end
 

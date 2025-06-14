@@ -1,12 +1,11 @@
 module Datapath (
     input logic clk, reset, 
-    input logic [4:0] encrypted_data,
-    input logic [7:0] s_mem_out,
+    input logic [7:0] encrypted_data, s_mem_out,
     input logic [23:0] secret_key,
 
     output logic s_wren, decrypted_wren,
-    output logic [4:0] encrypted_addr, decrypted_addr, decrypted_data,
-    output logic [7:0] s_address, s_mem_in
+    output logic [4:0] encrypted_addr, decrypted_addr,
+    output logic [7:0] s_address, s_mem_in, decrypted_data
 );
 
     parameter init_mem = 3'b000;
@@ -117,7 +116,7 @@ module Datapath (
                                 end
 
                 wait_shuffle:   if (done_shuffle) begin
-                                    state <= done;
+                                    state <= decrypt_mem;
                                     start_shuffle <= 1'b0;    
                                 end          
 

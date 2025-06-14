@@ -4,8 +4,8 @@ module Decryption_Core (clk, reset_n, secret_key_input);
     input logic [9:0] secret_key_input;
     
     logic reset, s_wren, decrypted_wren;
-    logic [4:0] encrypted_addr, encrypted_data, decrypted_addr, decrypted_data;
-    logic [7:0] s_address, data, qout;
+    logic [4:0] encrypted_addr, decrypted_addr;
+    logic [7:0] s_address, data, qout, encrypted_data, decrypted_data;
     logic [23:0] secret_key;
 
     assign reset = ~reset_n;

@@ -1,14 +1,13 @@
 module datapath_tb;
     reg clk, reset;
-    reg [4:0] encrypted_data;
-    reg [7:0] s_mem_out;
+    reg [7:0] encrypted_data, s_mem_out;
     reg [23:0] secret_key;
 
     wire s_wren, decrypted_wren;
-    wire [4:0] encrypted_addr, decrypted_addr, decrypted_data;
-    wire [7:0] s_address, s_mem_in;
+    wire [4:0] encrypted_addr, decrypted_addr;
+    wire [7:0] s_address, s_mem_in, decrypted_data;
 
-    Datapath DUT(clk, reset, encrypted_data, s_mem_out, secret_key, s_wren, decrypted_wren,encrypted_addr, decrypted_addr, decrypted_data,s_address, s_mem_in);
+    Datapath DUT(clk, reset, encrypted_data, s_mem_out, secret_key, s_wren, decrypted_wren ,encrypted_addr, decrypted_addr, s_address, s_mem_in, decrypted_data);
 
     initial forever begin
         clk = 1'b0;
