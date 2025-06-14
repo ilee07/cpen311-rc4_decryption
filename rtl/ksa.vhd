@@ -35,18 +35,68 @@ architecture rtl of ksa is
     -- clock and reset signals  
 	signal clk, reset_n : std_logic;
     signal secret_key_input : std_logic_vector(9 downto 0);
+    signal ssOut0, ssOut1, ssOut2, ssOut3, ssOut4, ssOut5 : std_logic_vector(6 downto 0);
+    signal nIn0, nIn1, nIn2, nIn3, nIn4, nIn5 : std_logic_vector(3 downto 0);
 
 begin
 
     clk <= CLOCK_50;
     reset_n <= KEY(3);
     secret_key_input <= SW;
+    HEX0 <= ssOut0;
+    HEX1 <= ssOut1;
+    HEX2 <= ssOut2;
+    HEX3 <= ssOut3;
+    HEX4 <= ssOut4;
+    HEX5 <= ssOut5;
+    nIn0 <= SW(3 downto 0);
+    nIn1 <= SW(7 downto 4);
+    nIn2 <= "00" & SW(9 downto 8);
+    nIn3 <= "0000";
+    nIn4 <= "0000";
+    nIn5 <= "0000";
 
     u_decryption : Decryption_Core
         port map (
             clk => clk,
             reset_n => reset_n,
             secret_key_input => secret_key_input
+        );
+
+    u_seven_0 : SevenSegmentDisplayDecoder
+        port map (
+            ssOut => ssOut0,
+            nIn => nIn0
+        );
+
+    u_seven_1 : SevenSegmentDisplayDecoder
+        port map (
+            ssOut => ssOut1,
+            nIn => nIn1
+        );
+
+    u_seven_2 : SevenSegmentDisplayDecoder
+        port map (
+            ssOut => ssOut2,
+            nIn => nIn2
+        );
+
+    u_seven_3 : SevenSegmentDisplayDecoder
+        port map (
+            ssOut => ssOut3,
+            nIn => nIn3
+        );
+
+    u_seven_4 : SevenSegmentDisplayDecoder
+        port map (
+            ssOut => ssOut4,
+            nIn => nIn4
+        );
+
+    u_seven_5 : SevenSegmentDisplayDecoder
+        port map (
+            ssOut => ssOut5,
+            nIn => nIn5
         );
 
 end rtl;
