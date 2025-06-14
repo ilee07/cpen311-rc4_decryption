@@ -10,15 +10,15 @@ cModel Technology
 dC:/Users/pgao2/Coding/CPEN311/lab4
 vDatapath
 Z0 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
-!s110 1749783811
+!s110 1749875711
 !i10b 1
-!s100 _OM=]JRBMVNGH4M^<O1aZ1
-I?[gl=zSfV>WQz4fP0<Ugf2
+!s100 5DZ=[3G?eeXRORKV1?0^P3
+IH@YIUD]M0LBeJfAzl`^zQ0
 Z1 VDg1SIo80bB@j0V0VzS_@n1
 !s105 datapath_sv_unit
 S1
 Z2 dC:/Users/pgao2/Coding/CPEN311/lab4/sim
-w1749783810
+w1749875706
 8C:/Users/pgao2/Coding/CPEN311/lab4/rtl/datapath.sv
 FC:/Users/pgao2/Coding/CPEN311/lab4/rtl/datapath.sv
 L0 1
@@ -26,13 +26,37 @@ Z3 OV;L;10.5b;63
 r1
 !s85 0
 31
-!s108 1749783811.000000
+!s108 1749875711.000000
 !s107 C:/Users/pgao2/Coding/CPEN311/lab4/rtl/datapath.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/rtl/datapath.sv|
 !i113 1
 Z4 o-work work -sv
 Z5 tCvgOpt 0
 n@datapath
+vdatapath_tb
+R0
+!s110 1749875941
+!i10b 1
+!s100 f>gXRHEA:G<2]F^:R05<03
+I:6:H87D_YX<hJ0h41iSkF2
+R1
+!s105 datapath_tb_sv_unit
+S1
+R2
+w1749875928
+8C:/Users/pgao2/Coding/CPEN311/lab4/sim/datapath_tb.sv
+FC:/Users/pgao2/Coding/CPEN311/lab4/sim/datapath_tb.sv
+L0 1
+R3
+r1
+!s85 0
+31
+!s108 1749875941.000000
+!s107 C:/Users/pgao2/Coding/CPEN311/lab4/sim/datapath_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/sim/datapath_tb.sv|
+!i113 1
+R4
+R5
 vdecrypt
 R0
 !s110 1749782796
@@ -59,7 +83,7 @@ R4
 R5
 vDecrypt
 R0
-!s110 1749783089
+Z11 !s110 1749874733
 !i10b 1
 !s100 2U0_2=cEBm;SRd?NNInUO3
 I[l=l5=a<YEY`;8d_U8mbm0
@@ -75,16 +99,40 @@ R3
 r1
 !s85 0
 31
-!s108 1749783089.000000
+Z12 !s108 1749874733.000000
 R9
 R10
 !i113 1
 R4
 R5
 n@decrypt
+vdecrypt_tb
+R0
+R11
+!i10b 1
+!s100 WTR1ZJR]2noICK3d?QZjN0
+Ij9gndGnMi2fPB>^IR7J>21
+R1
+!s105 decrypt_tb_sv_unit
+S1
+R2
+w1749871732
+8C:/Users/pgao2/Coding/CPEN311/lab4/sim/decrypt_tb.sv
+FC:/Users/pgao2/Coding/CPEN311/lab4/sim/decrypt_tb.sv
+L0 1
+R3
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/pgao2/Coding/CPEN311/lab4/sim/decrypt_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/sim/decrypt_tb.sv|
+!i113 1
+R4
+R5
 vDecryption_Core
 R0
-!s110 1749783798
+Z13 !s110 1749874732
 !i10b 1
 !s100 Q`UbhP>;7z^Y[T`clz`a30
 IQ0GCNUGLA`a0SoH1bNKG[3
@@ -100,7 +148,7 @@ R3
 r1
 !s85 0
 31
-!s108 1749783798.000000
+Z14 !s108 1749874732.000000
 !s107 C:/Users/pgao2/Coding/CPEN311/lab4/rtl/decryption_core.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/rtl/decryption_core.sv|
 !i113 1
@@ -109,7 +157,7 @@ R5
 n@decryption_@core
 vInit_Memory
 R0
-Z11 !s110 1749778142
+R13
 !i10b 1
 !s100 8jAKUdoZ;BR2__J[33:=C1
 I>]kkE5:<JVdgcZnh7iecl0
@@ -125,49 +173,73 @@ R3
 r1
 !s85 0
 31
-Z12 !s108 1749778142.000000
+R14
 !s107 C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv|
 !i113 1
 R4
 R5
 n@init_@memory
-Eksa
-Z13 w1749779457
-Z14 DPx4 ieee 11 numeric_std 0 22 :ASDNFgHXf_ih3J@9F3Ze1
-Z15 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
-Z16 DPx4 ieee 14 std_logic_1164 0 22 eNV`TJ_GofJTzYa?f<@Oe1
+vinit_memory_tb
+R0
+R11
+!i10b 1
+!s100 VdkjQ98GFe;[z4]z<9kA`1
+Ij5_88Y]CH`8mkchL9a6Y;2
+R1
+!s105 init_memory_tb_sv_unit
+S1
 R2
-Z17 8C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd
-Z18 FC:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd
+w1749854880
+8C:/Users/pgao2/Coding/CPEN311/lab4/sim/init_memory_tb.sv
+FC:/Users/pgao2/Coding/CPEN311/lab4/sim/init_memory_tb.sv
+L0 1
+R3
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/pgao2/Coding/CPEN311/lab4/sim/init_memory_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/sim/init_memory_tb.sv|
+!i113 1
+R4
+R5
+Eksa
+Z15 w1749779457
+Z16 DPx4 ieee 11 numeric_std 0 22 :ASDNFgHXf_ih3J@9F3Ze1
+Z17 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z18 DPx4 ieee 14 std_logic_1164 0 22 eNV`TJ_GofJTzYa?f<@Oe1
+R2
+Z19 8C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd
+Z20 FC:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd
 l0
 L5
 VgdiaDQJ:^CO>40fojXEcN3
 !s100 <RB8e<PfoVBTEm26SB5_^2
-Z19 OV;C;10.5b;63
+Z21 OV;C;10.5b;63
 32
-Z20 !s110 1749779464
+R11
 !i10b 1
-Z21 !s108 1749779464.000000
+R12
 Z22 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd|
 Z23 !s107 C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd|
 !i113 1
 Z24 o-work work -2002 -explicit
 Z25 tExplicit 1 CvgOpt 0
 Artl
-R14
-R15
 R16
+R17
+R18
 DEx4 work 3 ksa 0 22 gdiaDQJ:^CO>40fojXEcN3
 l39
 L19
 VOcjDVTS?^J`>5<XQ=L:Kf1
 !s100 ^TU1i_DN?_UNEEoiLk[940
-R19
-32
-R20
-!i10b 1
 R21
+32
+R11
+!i10b 1
+R12
 R22
 R23
 !i113 1
@@ -176,8 +248,8 @@ R25
 Es_memory
 Z26 w1749687598
 Z27 DPx9 altera_mf 20 altera_mf_components 0 22 m2K6F5NmQKkFhQa^^]15g3
-R15
-R16
+R17
+R18
 R2
 Z28 8C:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd
 Z29 FC:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd
@@ -185,37 +257,37 @@ l0
 L43
 V7<e9WckKFHgG_=:QlL>Uc2
 !s100 9WiX`8TLLcnQTTnlSQNgU2
-R19
+R21
 32
-Z30 !s110 1749778143
+R11
 !i10b 1
-Z31 !s108 1749778143.000000
-Z32 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd|
-Z33 !s107 C:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd|
+R12
+Z30 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd|
+Z31 !s107 C:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd|
 !i113 1
 R24
 R25
 Asyn
 R27
-R15
-R16
+R17
+R18
 DEx4 work 8 s_memory 0 22 7<e9WckKFHgG_=:QlL>Uc2
 l59
 L55
 VU[L;bekQ:baa>7OfP1e4j0
 !s100 V6CHNRJ=8@9GA3Q3=C1HO2
-R19
+R21
 32
-R30
+R11
 !i10b 1
+R12
+R30
 R31
-R32
-R33
 !i113 1
 R24
 R25
 vSevenSegmentDisplayDecoder
-R11
+R13
 !i10b 1
 !s100 04cdEA1ld]g_`l4zO2j1S0
 IMZXZo^YG[]HKbnJcK]QOZ1
@@ -229,7 +301,7 @@ R3
 r1
 !s85 0
 31
-R12
+R14
 !s107 C:/Users/pgao2/Coding/CPEN311/lab4/rtl/SevenSegmentDisplayDecoder.v|
 !s90 -reportprogress|300|-work|work|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/rtl/SevenSegmentDisplayDecoder.v|
 !i113 1
@@ -238,15 +310,15 @@ R5
 n@seven@segment@display@decoder
 vShuffle
 R0
-!s110 1749778459
+!s110 1749876452
 !i10b 1
-!s100 42kIQEWCP6V1nAIYLWB@`0
-I@WAzPz]k9bThkSCj`Kj2b2
+!s100 fBD63S85QW79JfZC<C^d`1
+IL?[36Eea`gOg@5n9`P4N<1
 R1
 !s105 shuffle_sv_unit
 S1
 R2
-w1749778260
+w1749876446
 8C:/Users/pgao2/Coding/CPEN311/lab4/rtl/shuffle.sv
 FC:/Users/pgao2/Coding/CPEN311/lab4/rtl/shuffle.sv
 L0 1
@@ -254,10 +326,34 @@ R3
 r1
 !s85 0
 31
-!s108 1749778459.000000
+!s108 1749876452.000000
 !s107 C:/Users/pgao2/Coding/CPEN311/lab4/rtl/shuffle.sv|
 !s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/rtl/shuffle.sv|
 !i113 1
 R4
 R5
 n@shuffle
+vshuffle_tb
+R0
+R11
+!i10b 1
+!s100 5L=;3T4oI>SYSXHbdfGfd0
+IG13?mSV=AWdh8_TJGaXn52
+R1
+!s105 shuffle_tb_sv_unit
+S1
+R2
+w1749871041
+8C:/Users/pgao2/Coding/CPEN311/lab4/sim/shuffle_tb.sv
+FC:/Users/pgao2/Coding/CPEN311/lab4/sim/shuffle_tb.sv
+L0 1
+R3
+r1
+!s85 0
+31
+R12
+!s107 C:/Users/pgao2/Coding/CPEN311/lab4/sim/shuffle_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/pgao2/Coding/CPEN311/lab4/sim/shuffle_tb.sv|
+!i113 1
+R4
+R5

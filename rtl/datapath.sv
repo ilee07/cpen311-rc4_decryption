@@ -1,11 +1,12 @@
 module Datapath (
     input logic clk, reset, 
     input logic [4:0] encrypted_data,
+    input logic [7:0] s_mem_out,
     input logic [23:0] secret_key,
 
     output logic s_wren, decrypted_wren,
     output logic [4:0] encrypted_addr, decrypted_addr, decrypted_data,
-    output logic [7:0] s_address, s_mem_in, s_mem_out
+    output logic [7:0] s_address, s_mem_in
 );
 
     parameter init_mem = 3'b000;
@@ -72,30 +73,31 @@ module Datapath (
         .s_write_data(s_mem_in_decrypt)
     );
 
-    always_ff @(posedge clk) begin
+    always_comb begin
         case (state)
             init_mem, wait_init_mem:    begin
-                s_wren <= s_wren_init;
-                s_address <= s_address_init;
-                s_mem_in <= s_mem_in_init;
-            end
+                                            s_wren <= s_wren_init;
+                                            s_address <= s_address_init;
+                                            s_mem_in <= s_mem_in_init;
+                                        end
 
             shuffle_mem, wait_shuffle:  begin
-                s_wren <= s_wren_shuffle;
-                s_address <= s_address_shuffle;
-                s_mem_in <= s_mem_in_shuffle;
-            end
+                                            s_wren <= s_wren_shuffle;
+                                            s_address <= s_address_shuffle;
+                                            s_mem_in <= s_mem_in_shuffle;
+                                        end
 
             decrypt_mem, wait_decrypt:  begin
-                s_wren <= s_wren_decrypt;
-                s_address <= s_address_decrypt;
-                s_mem_in <= s_mem_in_decrypt;
-            end
-            default: begin
-                s_wren <= s_wren_init;
-                s_address <= s_address_init;
-                s_mem_in <= s_mem_in_init;
-            end
+                                            s_wren <= s_wren_decrypt;
+                                            s_address <= s_address_decrypt;
+                                            s_mem_in <= s_mem_in_decrypt;
+                                        end
+
+            default:                    begin
+                                            s_wren <= s_wren_init;
+                                            s_address <= s_address_init;
+                                            s_mem_in <= s_mem_in_init;
+                                        end
         endcase
     end
 
@@ -115,7 +117,7 @@ module Datapath (
                                 end
 
                 wait_shuffle:   if (done_shuffle) begin
-                                    state <= decrypt_mem;
+                                    state <= done;
                                     start_shuffle <= 1'b0;    
                                 end          
 

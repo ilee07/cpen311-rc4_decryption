@@ -1,20 +1,4 @@
-C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd
-Model Technology ModelSim - Intel FPGA Edition vcom 10.5b Compiler 2016.10 Oct  5 2016
--- Loading package STANDARD
--- Loading package TEXTIO
--- Loading package std_logic_1164
--- Loading package NUMERIC_STD
--- Compiling entity ksa
--- Compiling architecture rtl of ksa
-
-} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv
-Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module Init_Memory
-
-Top level modules:
-	Init_Memory
-
-} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd
+C:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/s_memory.vhd
 Model Technology ModelSim - Intel FPGA Edition vcom 10.5b Compiler 2016.10 Oct  5 2016
 -- Loading package STANDARD
 -- Loading package TEXTIO
@@ -23,13 +7,6 @@ Model Technology ModelSim - Intel FPGA Edition vcom 10.5b Compiler 2016.10 Oct  
 -- Compiling entity s_memory
 -- Compiling architecture SYN of s_memory
 
-} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/shuffle.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/shuffle.sv
-Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
--- Compiling module Shuffle
-
-Top level modules:
-	Shuffle
-
 } {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/SevenSegmentDisplayDecoder.v {1 {vlog -work work -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/SevenSegmentDisplayDecoder.v
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
 -- Compiling module SevenSegmentDisplayDecoder
@@ -37,11 +14,69 @@ Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  
 Top level modules:
 	SevenSegmentDisplayDecoder
 
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/datapath.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/datapath.sv
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module Datapath
+
+Top level modules:
+	Datapath
+
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/sim/decrypt_tb.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/sim/decrypt_tb.sv
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module decrypt_tb
+
+Top level modules:
+	decrypt_tb
+
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/decryption_core.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/decryption_core.sv
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module Decryption_Core
+
+Top level modules:
+	Decryption_Core
+
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/sim/datapath_tb.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/sim/datapath_tb.sv
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module datapath_tb
+
+Top level modules:
+	datapath_tb
+
 } {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/decrypt.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/decrypt.sv
 Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
 -- Compiling module Decrypt
 
 Top level modules:
 	Decrypt
+
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/init_memory.sv
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module Init_Memory
+
+Top level modules:
+	Init_Memory
+
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/rtl/ksa.vhd
+Model Technology ModelSim - Intel FPGA Edition vcom 10.5b Compiler 2016.10 Oct  5 2016
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity ksa
+-- Compiling architecture rtl of ksa
+
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/sim/init_memory_tb.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/sim/init_memory_tb.sv
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module init_memory_tb
+
+Top level modules:
+	init_memory_tb
+
+} {} {}} C:/Users/pgao2/Coding/CPEN311/lab4/sim/shuffle_tb.sv {1 {vlog -work work -sv -stats=none C:/Users/pgao2/Coding/CPEN311/lab4/sim/shuffle_tb.sv
+Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+-- Compiling module shuffle_tb
+
+Top level modules:
+	shuffle_tb
 
 } {} {}}

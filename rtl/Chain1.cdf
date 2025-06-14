@@ -6,7 +6,7 @@ JedecChain;
 	P ActionCode(Ign)
 		Device PartName(SOCVHPS) MfrSpec(OpMask(0));
 	P ActionCode(Cfg)
-		Device PartName(5CSEMA5F31) Path("C:/Users/pgao2/Coding/CPEN311/lab4/output_files/") File("rc4.sof") MfrSpec(OpMask(1));
+		Device PartName(5CSEMA5F31) Path("C:/Users/pgao2/Coding/CPEN311/lab4/rtl/output_files/") File("rc4.sof") MfrSpec(OpMask(1));
 
 ChainEnd;
 

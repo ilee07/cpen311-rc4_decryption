@@ -1,8 +1,8 @@
 module Shuffle (clk, reset, addr, read_data, write_data, wren, secret_key, start, done);
     parameter idle          = 5'b000_00;
-    parameter read_data_1   = 5'b001_00;
+    parameter read_data_i   = 5'b001_00;
     parameter calculate     = 5'b010_00;
-    parameter read_data_2   = 5'b011_00;
+    parameter read_data_j   = 5'b011_00;
     parameter swap_1        = 5'b100_01; 
     parameter swap_2        = 5'b101_01;
     parameter finished      = 5'b110_10;
@@ -32,42 +32,38 @@ module Shuffle (clk, reset, addr, read_data, write_data, wren, secret_key, start
         end else begin
             case (state)
                 idle:           begin
-                                    if (start) state <= read_data_1;
+                                    if (start) state <= read_data_i;
                                     addr <= i;
                                 end
 
-                read_data_1:    begin
+                read_data_i:    begin
                                     state <= calculate;
                                     s_i <= read_data;
                                 end
 
                 calculate:      begin
-                                    state <= read_data_2;
+                                    state <= read_data_j;
                                     j <= j + read_data + secret_key_byte;
-                                    
+                                    addr <= j + read_data + secret_key_byte;
                                 end
 
-                read_data_2:    begin
+                read_data_j:    begin
                                     state <= swap_1;
-                                    addr <= j;
+                                    s_j <= read_data;
+                                    write_data <= s_i;
                                 end            
                         
                 swap_1:         begin         
                                     state <= swap_2;
-                                    s_j <= read_data;
-                                    addr <= j;
-                                    write_data <= s_i;
-                                end
-
-                swap_2:         begin
                                     addr <= i;
                                     write_data <= s_j;
-                                    if (i == 8'hFF) begin
-                                        state <= finished;
-                                    end else begin
-                                        state <= idle;
-                                        i <= i + 1;
-                                    end
+                                end
+
+                swap_2:         if (i == 8'hFF) begin
+                                    state <= finished;
+                                end else begin
+                                    state <= idle;
+                                    i <= i + 1;
                                 end
 
                 finished:       state <= finished;
