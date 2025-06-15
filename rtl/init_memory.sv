@@ -1,5 +1,5 @@
-module Init_Memory(clk, reset, addr, write_data, wren, done);
-    input logic clk, reset;
+module Init_Memory(clk, reset, addr, write_data, wren, done, start);
+    input logic clk, reset, start;
     output logic wren, done;
     output logic [7:0] addr, write_data;
 
@@ -13,7 +13,13 @@ module Init_Memory(clk, reset, addr, write_data, wren, done);
             wren <= 1'b0;
             done <= 1'b0;
         end else begin
-            if (!done) begin
+            if (start) begin
+                counter     <= 8'd0;
+                addr        <= 8'd0;
+                write_data  <= 8'd0;
+                wren        <= 1'b0;
+                done        <= 1'b0;
+            end else if (!done) begin
                 addr <= counter;
                 write_data <= counter;
                 wren <= 1'b1;

@@ -1,15 +1,18 @@
 `default_nettype none
-module Decryption_Core (clk, reset_n, secret_key_input);
+module Decryption_Core (clk, reset_n, msg_found, search_done, current_key);
     input logic clk, reset_n;
-    input logic [9:0] secret_key_input;
+    output logic msg_found;
+    output logic search_done;
+    output logic [23:0] current_key;
     
     logic reset, s_wren, decrypted_wren;
+    logic start_datapath, done_datapath; // task3 wires
     logic [4:0] encrypted_addr, decrypted_addr;
     logic [7:0] s_address, data, qout, encrypted_data, decrypted_data;
-    logic [23:0] secret_key;
+    logic [23:0] secret_key; /* synthesis keep */
 
     assign reset = ~reset_n;
-    assign secret_key = {{14{1'b0}}, secret_key_input};
+    assign current_key = secret_key;
 
     Datapath datapath(
         .clk(clk),
@@ -23,7 +26,23 @@ module Decryption_Core (clk, reset_n, secret_key_input);
         .decrypted_data(decrypted_data),
         .s_address(s_address),
         .s_mem_in(data),
-        .s_mem_out(qout)
+        .s_mem_out(qout),
+
+        // task 3
+        .start(start_datapath),
+        .done(done_datapath)
+    );
+
+    Key_Generator key_gen_inst(
+        .clk(clk),
+        .reset(reset),
+        .done_datapath(done_datapath),                // datapth done
+        .secret_key(secret_key),    // generated key
+        .start_datapath(start_datapath),     // trigger datapath to start
+        .msg_found(msg_found),      // valid msg found
+        .search_done(search_done),  // all keys tested
+        .decrypted_wren(decrypted_wren),
+        .decrypted_data(decrypted_data)
     );
 
     s_memory s_memory(

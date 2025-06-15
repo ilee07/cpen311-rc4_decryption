@@ -28,12 +28,15 @@ architecture rtl of ksa is
         PORT (
             clk : IN std_logic;
             reset_n : IN std_logic;
-            secret_key_input : IN std_logic_vector(9 downto 0)
+            msg_found : OUT std_logic;
+            search_done : OUT std_logic;
+            current_key : OUT std_logic_vector (23 downto 0)
         );
     END COMPONENT;
 
     -- clock and reset signals  
-	signal clk, reset_n : std_logic;
+    signal clk, reset_n, msg_found, search_done: std_logic;
+    signal current_key : std_logic_vector(23 downto 0);
     signal secret_key_input : std_logic_vector(9 downto 0);
     signal ssOut0, ssOut1, ssOut2, ssOut3, ssOut4, ssOut5 : std_logic_vector(6 downto 0);
     signal nIn0, nIn1, nIn2, nIn3, nIn4, nIn5 : std_logic_vector(3 downto 0);
@@ -43,24 +46,31 @@ begin
     clk <= CLOCK_50;
     reset_n <= KEY(3);
     secret_key_input <= SW;
+
     HEX0 <= ssOut0;
     HEX1 <= ssOut1;
     HEX2 <= ssOut2;
     HEX3 <= ssOut3;
     HEX4 <= ssOut4;
     HEX5 <= ssOut5;
-    nIn0 <= SW(3 downto 0);
-    nIn1 <= SW(7 downto 4);
-    nIn2 <= "00" & SW(9 downto 8);
-    nIn3 <= "0000";
-    nIn4 <= "0000";
-    nIn5 <= "0000";
+
+    nIn0 <= current_key(3 downto 0);
+    nIn1 <= current_key(7 downto 4);
+    nIn2 <= current_key(11 downto 8);
+    nIn3 <= current_key(15 downto 12);
+    nIn4 <= current_key(19 downto 16);
+    nIn5 <= current_key(23 downto 20);
+
+    LEDR(0) <= msg_found;
+    LEDR(1) <= search_done;
 
     u_decryption : Decryption_Core
         port map (
             clk => clk,
             reset_n => reset_n,
-            secret_key_input => secret_key_input
+            msg_found => msg_found,
+            search_done => search_done,
+            current_key => current_key
         );
 
     u_seven_0 : SevenSegmentDisplayDecoder
