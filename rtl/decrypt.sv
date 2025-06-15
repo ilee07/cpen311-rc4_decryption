@@ -78,14 +78,14 @@ module Decrypt (
 
                 read_f:         begin
                                     state <= xor_write;
-                                    f <= s_read_data;
+                                    f <= s_read_data; // probably optimized away since its never used oops
                                     decrypted_data <= s_read_data ^ encrypted_data;
                                     decrypted_addr <= k;
                                 end
 
                 xor_write:      begin
                                     state <= increment_k;
-                                    k <= k + 1;
+                                    k <= k + 1; // could increment this in read_f and remove this state but im too lazy to change it
                                 end
 
                 increment_k:    begin
