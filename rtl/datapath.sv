@@ -12,20 +12,21 @@ module Datapath (
     output logic done
 );
 
-    parameter idle = 4'b000_0;
-    parameter init_mem = 4'b001_0;
-    parameter wait_init_mem = 4'b010_0;
-    parameter shuffle_mem = 4'b011_0;
-    parameter wait_shuffle = 4'b100_0;
-    parameter decrypt_mem = 4'b101_0;
-    parameter wait_decrypt = 4'b110_0;
-    parameter done_state = 4'b111_1;
+    parameter idle = 5'b000_00;
+    parameter init_mem = 5'b001_10;
+    parameter wait_init_mem = 5'b010_00;
+    parameter shuffle_mem = 5'b011_00;
+    parameter wait_shuffle = 5'b100_00;
+    parameter decrypt_mem = 5'b101_00;
+    parameter wait_decrypt = 5'b110_00;
+    parameter done_state = 5'b111_01;
 
     assign done = state[0];
+    assign start_init = state[1];
 
     // start-finish protocol signals
     logic start_init, start_shuffle, start_decrypt, done_init, done_shuffle, done_decrypt;
-    logic [3:0] state;
+    logic [4:0] state;
 
     // init signals
     logic [7:0] s_address_init;
@@ -117,15 +118,10 @@ module Datapath (
             case (state)
                 idle:           if (start) state <= init_mem;
 
-                init_mem:       begin
-                                    state <= wait_init_mem;
-                                    start_init <= 1'b1;
-                                end
+                init_mem:       state <= wait_init_mem;
+       
 
-                wait_init_mem:  begin
-                                    start_init <= 1'b0;
-                                    if (done_init) state <= shuffle_mem;
-                                end
+                wait_init_mem:  if (done_init) state <= shuffle_mem;
 
                 shuffle_mem:    begin
                                     state <= wait_shuffle;
