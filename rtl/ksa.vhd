@@ -25,6 +25,10 @@ architecture rtl of ksa is
     END COMPONENT;
 
     COMPONENT Decryption_Core IS
+        GENERIC (
+            NUM_CORES : integer;
+            CORE_ID : integer
+        );
         PORT (
             clk : IN std_logic;
             reset_n : IN std_logic;
@@ -34,10 +38,22 @@ architecture rtl of ksa is
         );
     END COMPONENT;
 
-    -- clock and reset signals  
-    signal clk, reset_n, msg_found, search_done: std_logic;
-    signal current_key : std_logic_vector(23 downto 0);
-    signal secret_key_input : std_logic_vector(9 downto 0);
+    -- core parameterization
+    constant NUM_CORES : integer := 12;
+    type key_array_t is array (0 to NUM_CORES - 1) of std_logic_vector(23 downto 0);
+
+    -- clock and reset signals
+    signal clk, reset_n: std_logic;
+
+    -- decryption core signals
+    signal msg_found, search_done : std_logic_vector(NUM_CORES - 1 downto 0);
+    signal current_key : key_array_t;
+
+    -- display key signals
+    signal display_key : std_logic_vector(23 downto 0);
+    signal key_found, search_done_all : std_logic;
+
+    -- seven segment display signals
     signal ssOut0, ssOut1, ssOut2, ssOut3, ssOut4, ssOut5 : std_logic_vector(6 downto 0);
     signal nIn0, nIn1, nIn2, nIn3, nIn4, nIn5 : std_logic_vector(3 downto 0);
 
@@ -45,7 +61,6 @@ begin
 
     clk <= CLOCK_50;
     reset_n <= KEY(3);
-    secret_key_input <= SW;
 
     HEX0 <= ssOut0;
     HEX1 <= ssOut1;
@@ -54,24 +69,57 @@ begin
     HEX4 <= ssOut4;
     HEX5 <= ssOut5;
 
-    nIn0 <= current_key(3 downto 0);
-    nIn1 <= current_key(7 downto 4);
-    nIn2 <= current_key(11 downto 8);
-    nIn3 <= current_key(15 downto 12);
-    nIn4 <= current_key(19 downto 16);
-    nIn5 <= current_key(23 downto 20);
+    nIn0 <= display_key(3 downto 0);
+    nIn1 <= display_key(7 downto 4);
+    nIn2 <= display_key(11 downto 8);
+    nIn3 <= display_key(15 downto 12);
+    nIn4 <= display_key(19 downto 16);
+    nIn5 <= display_key(23 downto 20);
 
-    LEDR(0) <= msg_found;
-    LEDR(1) <= search_done;
+    LEDR(0) <= key_found;
+    LEDR(1) <= search_done_all;
 
-    u_decryption : Decryption_Core
-        port map (
-            clk => clk,
-            reset_n => reset_n,
-            msg_found => msg_found,
-            search_done => search_done,
-            current_key => current_key
-        );
+    gen_cores : for i in 0 to NUM_CORES - 1 generate
+        u_decryption : Decryption_Core
+            generic map (
+                NUM_CORES => NUM_CORES,
+                CORE_ID => i
+            )
+            port map (
+                clk => clk,
+                reset_n => reset_n,
+                msg_found => msg_found(i),
+                search_done => search_done(i),
+                current_key => current_key(i)
+            );
+    end generate gen_cores;
+
+    process(clk, reset_n) 
+        variable all_done : std_logic := '1'; 
+    begin
+        if reset_n = '0' then
+            display_key <= (others => '0');
+            key_found <= '0';
+            search_done_all <= '0';
+        elsif rising_edge(clk) then
+            if search_done_all = '0' and key_found = '0' then
+                display_key <= current_key(0);
+                
+                for i in 0 to NUM_CORES - 1 loop
+                    if search_done(i) = '0' then
+                        all_done := '0';
+                    end if;
+
+                    search_done_all <= all_done;
+
+                    if msg_found(i) = '1' then 
+                        display_key <= current_key(i);
+                        key_found <= '1';
+                    end if;
+                end loop;
+            end if;
+        end if;
+    end process;
 
     u_seven_0 : SevenSegmentDisplayDecoder
         port map (

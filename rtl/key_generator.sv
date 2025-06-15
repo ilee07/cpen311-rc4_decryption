@@ -1,4 +1,7 @@
-module Key_Generator (
+module Key_Generator #(
+    parameter START_KEY = 0,
+    parameter END_KEY = 22'H3FFFFF
+) (
     input logic clk, reset,
     input logic done_datapath, decrypted_wren,
     input logic [7:0] decrypted_data,
@@ -26,7 +29,7 @@ module Key_Generator (
     always_ff @(posedge clk, posedge reset) begin
         if (reset) begin
             state <= idle;
-            key_count <= 22'b0;
+            key_count <= START_KEY;
             msg_ok <= 1'b1;
         end else begin
             if (decrypted_wren && data_invalid) msg_ok <= 1'b0;
@@ -43,10 +46,10 @@ module Key_Generator (
 
                 check:      if (msg_ok)
                                 state <= found;
-                            else if (key_count == 22'h3fffff)
+                            else if (key_count == END_KEY)
                                 state <= finish;
                             else begin
-                                key_count <= key_count + 22'b1;
+                                key_count <= key_count + 1;
                                 msg_ok <= 1'b1;
                                 state <= idle;
                             end

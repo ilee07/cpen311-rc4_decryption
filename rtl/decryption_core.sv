@@ -1,10 +1,18 @@
 `default_nettype none
-module Decryption_Core (clk, reset_n, msg_found, search_done, current_key);
-    input logic clk, reset_n;
-    output logic msg_found;
-    output logic search_done;
-    output logic [23:0] current_key;
-    
+module Decryption_Core #(
+    parameter NUM_CORES = 1,
+    parameter CORE_ID = 0
+) (
+    input logic clk, reset_n,
+    output logic msg_found,
+    output logic search_done,
+    output logic [23:0] current_key
+);
+    localparam integer KEYSPACE_SIZE = 23'h400000;
+    localparam integer KEYS_PER_CORE = KEYSPACE_SIZE / NUM_CORES;
+    localparam integer START_KEY = CORE_ID * KEYS_PER_CORE;
+    localparam integer END_KEY = START_KEY + KEYS_PER_CORE - 1;
+
     logic reset, s_wren, decrypted_wren;
     logic start_datapath, done_datapath; // task3 wires
     logic [4:0] encrypted_addr, decrypted_addr;
@@ -33,7 +41,7 @@ module Decryption_Core (clk, reset_n, msg_found, search_done, current_key);
         .done(done_datapath)
     );
 
-    Key_Generator key_gen_inst(
+    Key_Generator #(.START_KEY(START_KEY), .END_KEY(END_KEY)) key_gen_inst(
         .clk(clk),
         .reset(reset),
         .done_datapath(done_datapath),                // datapth done
