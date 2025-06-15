@@ -5,20 +5,27 @@ module Datapath (
 
     output logic s_wren, decrypted_wren,
     output logic [4:0] encrypted_addr, decrypted_addr,
-    output logic [7:0] s_address, s_mem_in, decrypted_data
+    output logic [7:0] s_address, s_mem_in, decrypted_data,
+
+    // task3 signals
+    input logic start,
+    output logic done
 );
 
-    parameter init_mem = 3'b000;
-    parameter wait_init_mem = 3'b001;
-    parameter shuffle_mem = 3'b010;
-    parameter wait_shuffle = 3'b011;
-    parameter decrypt_mem = 3'b100;
-    parameter wait_decrypt = 3'b101;
-    parameter done = 3'b110;
+    parameter idle = 4'b000_0;
+    parameter init_mem = 4'b001_0;
+    parameter wait_init_mem = 4'b010_0;
+    parameter shuffle_mem = 4'b011_0;
+    parameter wait_shuffle = 4'b100_0;
+    parameter decrypt_mem = 4'b101_0;
+    parameter wait_decrypt = 4'b110_0;
+    parameter done_state = 4'b111_1;
+
+    assign done = state[0];
 
     // start-finish protocol signals
-    logic start_shuffle, start_decrypt, done_init, done_shuffle, done_decrypt;
-    logic [2:0] state;
+    logic start_init, start_shuffle, start_decrypt, done_init, done_shuffle, done_decrypt;
+    logic [3:0] state;
 
     // init signals
     logic [7:0] s_address_init;
@@ -41,7 +48,8 @@ module Datapath (
         .addr(s_address_init),
         .write_data(s_mem_in_init),
         .wren(s_wren_init),
-        .done(done_init)
+        .done(done_init),
+        .start(start_init)
     );
 
     Shuffle shuffle_inst(
@@ -102,13 +110,22 @@ module Datapath (
 
     always_ff @(posedge clk, posedge reset) begin
         if (reset) begin
-            state <= init_mem;
+            state <= idle;
             start_shuffle <= 1'b0;
+            start_decrypt <= 1'b0;
         end else begin
             case (state)
-                init_mem:       state <= wait_init_mem;
+                idle:           if (start) state <= init_mem;
 
-                wait_init_mem:  if (done_init) state <= shuffle_mem;
+                init_mem:       begin
+                                    state <= wait_init_mem;
+                                    start_init <= 1'b1;
+                                end
+
+                wait_init_mem:  begin
+                                    start_init <= 1'b0;
+                                    if (done_init) state <= shuffle_mem;
+                                end
 
                 shuffle_mem:    begin
                                     state <= wait_shuffle;
@@ -126,13 +143,13 @@ module Datapath (
                                 end
 
                 wait_decrypt:   if (done_decrypt) begin
-                                    state <= done;
+                                    state <= done_state;
                                     start_decrypt <= 1'b0;
                                 end
 
-                done:           state <= done;
+                done_state:     state <= idle;
 
-                default:        state <= init_mem;
+                default:        state <= idle;
 
             endcase
         end
