@@ -39,7 +39,7 @@ architecture rtl of ksa is
     END COMPONENT;
 
     -- core parameterization
-    constant NUM_CORES : integer := 12;
+    constant NUM_CORES : integer := 8; -- 1, 2, 4, 8, 16...
     type key_array_t is array (0 to NUM_CORES - 1) of std_logic_vector(23 downto 0);
 
     -- clock and reset signals
