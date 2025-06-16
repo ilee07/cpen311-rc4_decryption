@@ -3,7 +3,7 @@ module Decryption_Core #(
     parameter NUM_CORES = 1,
     parameter CORE_ID = 0
 ) (
-    input logic clk, reset_n,
+    input wire clk, reset_n,
     output logic msg_found,
     output logic search_done,
     output logic [23:0] current_key

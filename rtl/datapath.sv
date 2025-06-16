@@ -21,12 +21,12 @@ module Datapath (
     parameter wait_decrypt = 5'b110_00;
     parameter done_state = 5'b111_01;
 
-    assign done = state[0];
-    assign start_init = state[1];
-
     // start-finish protocol signals
     logic start_init, start_shuffle, start_decrypt, done_init, done_shuffle, done_decrypt;
     logic [4:0] state;
+
+    assign done = state[0];
+    assign start_init = state[1];
 
     // init signals
     logic [7:0] s_address_init;
